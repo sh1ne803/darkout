@@ -1,16 +1,18 @@
-# React + Vite
+# Darkout
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Darkout is a quiet, responsive space for moments when someone feels low or lonely. It offers a mood check-in, a guided breathing exercise, a private journal, ambient tones, and a support-now page with a grounding exercise and India-specific support contacts.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```sh
+npm install
+npm run dev
+```
 
-## React Compiler
+Create a production build with `npm run build`, or run the linter with `npm run lint`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Privacy and support
 
-## Expanding the Oxlint configuration
+Journal text is saved in browser local storage on the current device; it is not synced to a server. Clearing browser storage removes it.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Darkout is a self-care tool, not a substitute for professional care. The support screen lists emergency and mental-health contacts for India. Verify that contact information is current and suitable for your audience before publishing.
