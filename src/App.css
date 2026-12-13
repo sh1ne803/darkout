@@ -236,12 +236,12 @@ nav {
 }
 .nav-item.active { color: #bdc1aa; }
 
-.breathe-screen, .journal-screen, .sounds-screen {
+.breathe-screen, .journal-screen, .sounds-screen, .support-screen {
   min-height: calc(100vh - 94px);
   padding-top: 72px;
   text-align: center;
 }
-.breathe-screen h1, .journal-screen h1, .sounds-screen h1 { font-size: 52px; }
+.breathe-screen h1, .journal-screen h1, .sounds-screen h1, .support-screen h1 { font-size: 52px; }
 .breathing-orb {
   width: 210px;
   height: 210px;
@@ -331,6 +331,44 @@ nav {
 .play { text-align: center; color: #9da18d; }
 .stop { background: transparent; color: #aaaC9f; }
 
+.support-screen {
+  max-width: 720px;
+  margin: 0 auto;
+  padding-bottom: 32px;
+}
+.support-screen > .subtitle { margin: 14px auto 30px; }
+.support-card {
+  margin-top: 14px;
+  padding: 22px;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255,255,255,0.018);
+}
+.support-card h2 { margin: 0 0 8px; font-size: 28px; }
+.support-card p:not(.eyebrow):not(.grounding-count) { color: var(--muted); }
+.grounding-card { text-align: center; }
+.grounding-count {
+  margin: 18px 0 0;
+  color: #c3c7b2;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 48px;
+}
+.support-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.support-link {
+  display: inline-flex;
+  margin-top: 4px;
+  text-decoration: none;
+}
+.support-note { margin: 16px 0 0; font-size: 12px; }
+
 @media (max-width: 720px) {
   .app-shell { padding: 0 18px 105px; }
   header { height: 76px; }
@@ -345,7 +383,7 @@ nav {
   .mood { height: 66px; }
   .cards { grid-template-columns: 1fr; }
   .feature-card { height: 88px; }
-  .breathe-screen, .journal-screen, .sounds-screen { min-height: calc(100vh - 76px); padding-top: 48px; }
+  .breathe-screen, .journal-screen, .sounds-screen, .support-screen { min-height: calc(100vh - 76px); padding-top: 48px; }
   .breathing-orb { width: 190px; height: 190px; }
   .journal-screen textarea { height: 280px; font-size: 20px; }
 }

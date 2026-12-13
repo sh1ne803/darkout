@@ -8,6 +8,14 @@ const moods = [
   { name: 'Light', icon: '◕' },
 ]
 
+const groundingSteps = [
+  ['5', 'things you can see'],
+  ['4', 'things you can feel'],
+  ['3', 'things you can hear'],
+  ['2', 'things you can smell'],
+  ['1', 'thing you can taste'],
+]
+
 function Icon({ name, size = 20 }) {
   const paths = {
     home: <><path d="M3 11.5 12 4l9 7.5" /><path d="M5.5 10.5V20h13v-9.5M9 20v-6h6v6" /></>,
@@ -30,6 +38,7 @@ function App() {
   const [seconds, setSeconds] = useState(0)
   const [journal, setJournal] = useState(() => localStorage.getItem('darkout-journal') || '')
   const [sound, setSound] = useState(null)
+  const [groundingStep, setGroundingStep] = useState(-1)
   const audioRef = useRef(null)
 
   useEffect(() => {
@@ -178,6 +187,55 @@ function App() {
         {sound && <button className="stop" onClick={stopSound}>Stop sound</button>}
       </section>
     ),
+    support: (
+      <section className="support-screen">
+        <p className="eyebrow">YOU DON'T HAVE TO HANDLE THIS ALONE</p>
+        <h1>One small step, right now.</h1>
+        <p className="subtitle">Choose what feels useful. You can skip the exercise or stop at any time.</p>
+
+        <div className="support-card grounding-card">
+          <p className="eyebrow">A GENTLE GROUNDING EXERCISE</p>
+          {groundingStep === -1 ? (
+            <>
+              <h2>Notice what’s around you.</h2>
+              <p>Take this slowly. There’s no need to do it perfectly.</p>
+              <button className="primary" onClick={() => setGroundingStep(0)}>Start grounding</button>
+            </>
+          ) : groundingStep < groundingSteps.length ? (
+            <>
+              <p className="grounding-count">{groundingSteps[groundingStep][0]}</p>
+              <h2>{groundingSteps[groundingStep][1]}</h2>
+              <p aria-live="polite">Pause for a moment and notice them, at your own pace.</p>
+              <div className="support-actions">
+                <button className="primary" onClick={() => setGroundingStep((step) => step + 1)}>Next</button>
+                <button className="stop" onClick={() => setGroundingStep(-1)}>Skip exercise</button>
+              </div>
+            </>
+          ) : (
+            <>
+              <h2>You made it through that moment.</h2>
+              <p>Take your time deciding what would help next.</p>
+              <button className="primary" onClick={() => setGroundingStep(-1)}>Start again</button>
+            </>
+          )}
+        </div>
+
+        <div className="support-card">
+          <p className="eyebrow">IF YOU'RE IN IMMEDIATE DANGER</p>
+          <h2>Get urgent help</h2>
+          <p>If you’re in India, call emergency services at 112 or go to the nearest emergency department. If you can, reach out to someone you trust and stay with them.</p>
+          <a className="primary support-link" href="tel:112">Call 112</a>
+        </div>
+
+        <div className="support-card">
+          <p className="eyebrow">MENTAL HEALTH SUPPORT IN INDIA</p>
+          <h2>Talk to someone</h2>
+          <p>Tele-MANAS provides mental health support by phone.</p>
+          <a className="primary support-link" href="tel:14416">Call Tele-MANAS · 14416</a>
+          <p className="support-note">If you’re outside India, contact your local crisis or emergency service. Darkout is a self-care tool, not a substitute for professional care.</p>
+        </div>
+      </section>
+    ),
   }
 
   return (
@@ -187,7 +245,7 @@ function App() {
           <span className="brand-moon">◐</span>
           <span>DARKOUT</span>
         </button>
-        <button className="sos" onClick={() => alert('If you are in immediate danger, call your local emergency number. In the US or Canada, call or text 988.')}>Need support</button>
+        <button className="sos" onClick={() => setActive('support')}>Need support</button>
       </header>
 
       <main>{content[active]}</main>
